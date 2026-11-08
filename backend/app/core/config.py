@@ -2,8 +2,8 @@
 Core application settings using Pydantic Settings.
 """
 
-from typing import List, Union
-from pydantic import AnyHttpUrl, field_validator
+from pathlib import Path
+from typing import List
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -47,6 +47,14 @@ class Settings(BaseSettings):
         case_sensitive=True,
         extra="ignore",
     )
+
+    @property
+    def cv_dir(self) -> Path:
+        """Diretório canônico do módulo de Visão Computacional / ALPR."""
+        candidate = Path(__file__).resolve().parents[3] / "computer-vision"
+        if candidate.exists():
+            return candidate
+        return (Path(__file__).resolve().parents[2] / "computer-vision").resolve()
 
 
 settings = Settings()

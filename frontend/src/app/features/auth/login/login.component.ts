@@ -13,7 +13,7 @@ import { AuthService } from '../../../core/services/auth.service';
       <!-- Área esquerda: Apresentação (50%) -->
       <section class="presentation-pane">
         <div class="presentation-content">
-          <a routerLink="/apresentacao" class="brand-badge" title="Voltar para a Página Inicial do VISORA">
+          <a routerLink="/pagina-inicial" class="brand-badge" title="Voltar para a Página Inicial do VISORA">
             <div class="logo-box">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="3" width="18" height="18" rx="4"></rect>
@@ -110,8 +110,8 @@ import { AuthService } from '../../../core/services/auth.service';
             </button>
 
             <div class="back-to-landing">
-              <a routerLink="/apresentacao" class="back-link">
-                ← Conhecer a plataforma VISORA (Página Inicial)
+              <a routerLink="/pagina-inicial" class="back-link">
+                ← Conhecer a plataforma
               </a>
             </div>
           </form>

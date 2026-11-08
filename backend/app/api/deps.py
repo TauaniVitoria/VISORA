@@ -3,7 +3,7 @@ Injetores de dependência para autenticação, autorização por perfil (RBAC)
 e isolamento estrito multi-tenant.
 """
 
-from typing import List, Optional
+from typing import Optional
 import uuid
 from fastapi import Depends, Header, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer

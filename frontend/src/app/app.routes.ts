@@ -9,9 +9,14 @@ export const routes: Routes = [
     pathMatch: 'full',
   },
   {
-    path: 'apresentacao',
+    path: 'pagina-inicial',
     loadComponent: () =>
       import('./features/landing/landing.component').then((m) => m.LandingComponent),
+  },
+  {
+    path: 'apresentacao',
+    redirectTo: 'pagina-inicial',
+    pathMatch: 'full',
   },
   {
     path: 'login',

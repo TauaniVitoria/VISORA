@@ -18,7 +18,7 @@ import yaml
 from alpr.image_preprocessor import ImagePreprocessor
 from alpr.plate_detector import PlateDetection, PlateDetector
 from alpr.plate_recognizer import PlateRecognizer
-from alpr.plate_validator import PlatePattern, PlateValidator
+from alpr.plate_validator import PlateValidator
 from alpr.tracker import ConfirmedPassageEvent, PlateObservation, VehicleTracker
 from alpr.vehicle_detector import VehicleDetection, VehicleDetector
 from alpr.video_reader import VideoReader

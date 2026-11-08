@@ -4,8 +4,8 @@ Permite calcular precisão, revocação, F1-score, taxa de erro de OCR (CER/WER)
 duplicidades e tempo médio de processamento por quadro.
 """
 
-from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Set, Tuple
+from dataclasses import dataclass
+from typing import List, Set
 
 
 @dataclass

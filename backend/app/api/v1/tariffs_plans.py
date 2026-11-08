@@ -11,7 +11,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_tenant_id, get_db, require_roles
-from app.models.entities import Assinatura, AssinaturaStatus, AssinaturaVeiculo, Plano, Tarifa, UsuarioPerfil, Veiculo
+from app.models.entities import Assinatura, AssinaturaStatus, AssinaturaVeiculo, Plano, UsuarioPerfil, Veiculo
 from app.schemas.schemas import AssinaturaCreate, AssinaturaOut, PlanoCreate, PlanoOut, TarifaCreate, TarifaOut
 from app.services.business_services import TariffPlanService
 

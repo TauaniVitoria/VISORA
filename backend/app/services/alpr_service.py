@@ -7,7 +7,7 @@ em movimentações de entrada e saída no banco de dados com auditoria completa.
 from datetime import datetime, timezone
 from pathlib import Path
 import threading
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional
 import uuid
 import logging
 
@@ -17,6 +17,7 @@ from sqlalchemy.orm import Session
 
 from alpr.pipeline import ALPRPipeline, PipelineMetrics
 from alpr.tracker import ConfirmedPassageEvent
+from app.core.config import settings
 from app.models.entities import Camera, CameraTipo, Movimentacao, MovimentacaoStatus
 from app.schemas.schemas import (
     ALPRConfirmedPassageEventOut,
@@ -44,10 +45,7 @@ class ALPRService:
     def get_pipeline(cls, config_path: Optional[str | Path] = None) -> ALPRPipeline:
         """Retorna instância reutilizável (singleton por config_path) do pipeline ALPR."""
         if config_path is None:
-            config_path = Path("computer-vision/config/alpr_config.yaml")
-            if not config_path.exists():
-                # Tenta caminho relativo à raiz do projeto
-                config_path = Path(__file__).resolve().parents[3] / "computer-vision" / "config" / "alpr_config.yaml"
+            config_path = settings.cv_dir / "config" / "alpr_config.yaml"
 
         resolved_key = str(Path(config_path).resolve())
         with cls._pipeline_lock:
@@ -87,7 +85,7 @@ class ALPRService:
 
         # 2. Executa o pipeline de Visão Computacional
         pipeline = ALPRService.get_pipeline()
-        output_dir = Path("computer-vision/data/output")
+        output_dir = settings.cv_dir / "data" / "output"
         output_dir.mkdir(parents=True, exist_ok=True)
 
         confirmed_passages: List[ConfirmedPassageEvent]

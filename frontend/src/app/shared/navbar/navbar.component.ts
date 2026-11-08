@@ -9,7 +9,7 @@ import { AuthService } from '../../core/services/auth.service';
   imports: [CommonModule, RouterLink],
   template: `
     <header class="app-navbar">
-      <a routerLink="/apresentacao" class="brand" title="Ver Página Inicial / Apresentação do VISORA">
+      <a routerLink="/pagina-inicial" class="brand" title="Página Inicial do VISORA">
         <div class="logo-icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="3" width="18" height="18" rx="4"></rect>
@@ -18,13 +18,13 @@ import { AuthService } from '../../core/services/auth.service';
         </div>
         <div class="brand-text">
           <span class="brand-title">VISORA</span>
-          <span class="brand-subtitle">Inteligência em Estacionamentos</span>
+          <span class="brand-subtitle">Seu estacionamento mais inteligente.</span>
         </div>
       </a>
 
       <div class="user-section" *ngIf="authService.currentUser() as user">
         <div class="role-badge" [ngClass]="user.perfil.toLowerCase()">
-          {{ user.perfil }}
+          {{ user.perfil === 'SAAS_ADMIN' ? 'ADMIN' : user.perfil }}
         </div>
         <div class="user-info">
           <span class="user-name">{{ user.nome }}</span>
@@ -93,7 +93,8 @@ import { AuthService } from '../../core/services/auth.service';
       background: #27272a;
       color: #e4e4e7;
     }
-    .role-badge.saas_admin {
+    .role-badge.saas_admin,
+    .role-badge.admin {
       background: #b45309;
       color: #fff;
     }

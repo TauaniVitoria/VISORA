@@ -5,7 +5,7 @@ confiança de OCR e painel de telemetria sobre os quadros.
 """
 
 from pathlib import Path
-from typing import List, Optional, Tuple
+from typing import Optional, Tuple
 import cv2
 import numpy as np
 

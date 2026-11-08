@@ -103,11 +103,11 @@ import { Camera, ALPRProcessVideoResponse } from '../../core/models/models';
       <!-- ====== TAB: Processar Vídeo ====== -->
       <div *ngIf="activeTab === 'video'" class="tab-content">
         <div class="section-header">
-          <h3>Ingestão de Vídeo ALPR</h3>
+          <h3>Adição de Vídeo</h3>
         </div>
-        <p class="description">Envie um arquivo de vídeo gravado ou informe o caminho no servidor.
-          O pipeline ALPR (YOLO + CRNN) processará automaticamente todos os quadros,
-          identificará veículos e placas e criará movimentações.</p>
+        <p class="description">
+          Envie um arquivo de vídeo previamente gravado, selecione uma câmera cadastrada no sistema e indique o sentido da movimentação dos veículos: entrada ou saída. Essas informações serão utilizadas para orientar o processamento e o reconhecimento das placas.
+        </p>
 
         <div class="form-card">
           <div class="form-grid">
@@ -115,10 +115,6 @@ import { Camera, ALPRProcessVideoResponse } from '../../core/models/models';
               <label>Upload de Arquivo de Vídeo</label>
               <input type="file" accept="video/*" (change)="onVideoFileSelected($event)" class="input-file" />
               <span class="file-hint" *ngIf="selectedVideoFile">{{ selectedVideoFile.name }} ({{ (selectedVideoFile.size / 1024 / 1024).toFixed(1) }} MB)</span>
-            </div>
-            <div class="form-group full-width">
-              <label>— ou Caminho no Servidor —</label>
-              <input type="text" [(ngModel)]="videoPathInput" placeholder="/caminho/para/video.mp4" />
             </div>
             <div class="form-group">
               <label>Câmera Associada</label>
@@ -130,22 +126,18 @@ import { Camera, ALPRProcessVideoResponse } from '../../core/models/models';
               </select>
             </div>
             <div class="form-group">
-              <label>Sentido Padrão</label>
+              <label>Sentido da Movimentação</label>
               <select [(ngModel)]="videoOpts.sentido_default">
+                <option value="entrada">Entrada</option>
+                <option value="saida">Saída</option>
                 <option value="auto">Automático</option>
-                <option value="entrada">Todas como Entrada</option>
-                <option value="saida">Todas como Saída</option>
               </select>
-            </div>
-            <div class="form-group">
-              <label>Máx. Quadros (Opcional)</label>
-              <input type="number" [(ngModel)]="videoOpts.max_frames" min="1" placeholder="Todos" />
             </div>
           </div>
           <div class="form-actions">
             <button class="btn-primary btn-process" (click)="processVideo()"
-                    [disabled]="(!selectedVideoFile && !videoPathInput) || processingVideo">
-              {{ processingVideo ? 'Pipeline ALPR em execução...' : 'Iniciar Processamento ALPR' }}
+                    [disabled]="!selectedVideoFile || processingVideo">
+              {{ processingVideo ? 'Pipeline em execução...' : 'Iniciar Processamento' }}
             </button>
           </div>
         </div>
@@ -355,7 +347,7 @@ export class AlprComponent implements OnInit {
   // Video processing
   selectedVideoFile: File | null = null;
   videoPathInput = '';
-  videoOpts = { camera_id: '', sentido_default: 'auto', max_frames: null as number | null };
+  videoOpts = { camera_id: '', sentido_default: 'entrada', max_frames: null as number | null };
   videoResult: ALPRProcessVideoResponse | null = null;
 
   ngOnInit(): void {

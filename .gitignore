@@ -63,8 +63,14 @@ computer-vision/data/input/*
 !computer-vision/data/input/.gitkeep
 computer-vision/data/output/*
 !computer-vision/data/output/.gitkeep
+computer-vision/data/diagnostics/
+computer-vision/data/diagnostics_real/
 computer-vision/models/weights/*
 !computer-vision/models/weights/.gitkeep
+backend/computer-vision/data/input/uploads/*
+!backend/computer-vision/data/input/uploads/.gitkeep
+backend/computer-vision/data/output/*
+!backend/computer-vision/data/output/.gitkeep
 *.pt
 *.pth
 *.onnx

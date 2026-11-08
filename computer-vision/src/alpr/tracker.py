@@ -4,8 +4,7 @@ Associa detecções entre quadros consecutivos por IoU e distância euclidiana d
 consolida leituras de placas por confirmação temporal e aplica cooldown para evitar duplicidades.
 """
 
-from collections import Counter
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Dict, List, Optional, Tuple
 import numpy as np
 

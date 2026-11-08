@@ -4,8 +4,8 @@ Detecta carros, ônibus, caminhões e motocicletas, extraindo bounding boxes e R
 """
 
 from dataclasses import dataclass
-from typing import Dict, List, Optional, Tuple, Union
-import cv2
+from pathlib import Path
+from typing import Dict, List, Optional, Tuple
 import numpy as np
 from ultralytics import YOLO
 
@@ -65,13 +65,15 @@ class VehicleDetector:
 
     def _load_model(self) -> YOLO:
         """Carrega o modelo YOLO utilizando a biblioteca ultralytics."""
-        from pathlib import Path
-
         candidate = Path(self.model_name)
         if not candidate.exists():
-            root_candidate = Path(__file__).resolve().parents[3] / self.model_name
-            if root_candidate.exists():
-                candidate = root_candidate
+            weights_candidate = Path(__file__).resolve().parents[2] / "models" / "weights" / self.model_name
+            if weights_candidate.exists():
+                candidate = weights_candidate
+            else:
+                root_candidate = Path(__file__).resolve().parents[3] / self.model_name
+                if root_candidate.exists():
+                    candidate = root_candidate
         model = YOLO(str(candidate))
         return model
 

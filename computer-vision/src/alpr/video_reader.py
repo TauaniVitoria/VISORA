@@ -5,7 +5,7 @@ Valida arquivos ou URLs de streaming, extrai metadados e itera sobre quadros com
 
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Generator, Optional, Tuple, Union
+from typing import Generator, Optional, Union
 import cv2
 import numpy as np
 

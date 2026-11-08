@@ -5,7 +5,7 @@ incluindo escala de cinza, equalização adaptativa (CLAHE), redução de ruído
 """
 
 from dataclasses import dataclass
-from typing import Optional, Tuple
+from typing import Tuple
 import cv2
 import numpy as np
 

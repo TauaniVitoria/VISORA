@@ -11,6 +11,7 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, s
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user, get_db, get_tenant_id, require_roles
+from app.core.config import settings
 from app.models.entities import Usuario, UsuarioPerfil
 from app.schemas.schemas import (
     ALPRConfirmedPassageEventOut,
@@ -56,7 +57,7 @@ async def process_video(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail=f"Formato de arquivo não permitido ({ext}). Use: {', '.join(sorted(ALLOWED_VIDEO_EXTENSIONS))}.",
             )
-        upload_dir = Path("computer-vision/data/input/uploads")
+        upload_dir = settings.cv_dir / "data" / "input" / "uploads"
         upload_dir.mkdir(parents=True, exist_ok=True)
         unique_name = f"{uuid.uuid4()}_{safe_filename}"
         target_path = upload_dir / unique_name

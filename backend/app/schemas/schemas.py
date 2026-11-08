@@ -10,15 +10,12 @@ import uuid
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
 from app.models.entities import (
-    AssinaturaStatus,
     CameraTipo,
-    CobrancaStatus,
     DocumentoTipo,
     EstacionamentoStatus,
     MovimentacaoStatus,
     PagamentoMetodo,
     PlanoRecorrencia,
-    TipoCobranca,
     UsuarioPerfil,
     VeiculoTipo,
 )

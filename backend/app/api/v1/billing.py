@@ -9,7 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_tenant_id, get_current_user, get_db, require_roles
-from app.models.entities import Cobranca, CobrancaStatus, Pagamento, Usuario, UsuarioPerfil
+from app.models.entities import Cobranca, CobrancaStatus, Usuario, UsuarioPerfil
 from app.schemas.schemas import CobrancaOut, PagamentoCreate, PagamentoOut
 from app.services.business_services import BillingPaymentService
 

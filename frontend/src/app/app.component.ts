@@ -21,7 +21,7 @@ export class AppComponent {
       return false;
     }
     const cleanUrl = this.router.url.split('?')[0].split('#')[0];
-    const publicRoutes = ['/', '/apresentacao', '/login', '/forgot-password', '/reset-password'];
+    const publicRoutes = ['/', '/pagina-inicial', '/apresentacao', '/login', '/forgot-password', '/reset-password'];
     return !publicRoutes.includes(cleanUrl);
   }
 }
