@@ -47,12 +47,12 @@ Como o endpoint `POST /api/v1/auth/register` exige credenciais administrativas c
 
 ```bash
 # Execução no contêiner backend:
-docker compose exec backend python scripts/create_saas_admin.py --email admin@parkingsaas.com --nome "Super Admin"
+docker compose exec backend python scripts/create_saas_admin.py --email admin@visora.com --nome "Super Admin"
 
 # Ou localmente com o ambiente virtual ativo:
 source .venv/bin/activate
 cd backend
-SAAS_ADMIN_PASSWORD="SuaSenhaSuperSegura123" python scripts/create_saas_admin.py --email admin@parkingsaas.com --nome "Super Admin"
+SAAS_ADMIN_PASSWORD="SuaSenhaSuperSegura123" python scripts/create_saas_admin.py --email admin@visora.com --nome "Super Admin"
 ```
 
 ---

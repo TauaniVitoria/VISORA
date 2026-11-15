@@ -52,7 +52,7 @@ def seed_data() -> None:
         print(f"Estacionamento: {estacionamento.nome_fantasia} ({estacionamento.id})")
 
         # Vincular admin se não possuir estacionamento
-        admin_user = db.query(Usuario).filter_by(email="admin@parkalpr.com").first()
+        admin_user = db.query(Usuario).filter_by(email="admin@visora.com").first()
         if admin_user and not admin_user.estacionamento_id:
             admin_user.estacionamento_id = estacionamento.id
             db.add(admin_user)

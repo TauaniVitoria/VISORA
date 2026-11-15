@@ -8,9 +8,9 @@ import { AuthResponse } from '../models/models';
 })
 export class AuthService {
   private readonly apiUrl = 'http://localhost:8000/api/v1/auth';
-  private readonly TOKEN_KEY = 'alpr_saas_token';
-  private readonly USER_KEY = 'alpr_saas_user';
-  private readonly TENANT_OVERRIDE_KEY = 'alpr_saas_tenant_override';
+  private readonly TOKEN_KEY = 'visora_token';
+  private readonly USER_KEY = 'visora_user';
+  private readonly TENANT_OVERRIDE_KEY = 'visora_tenant_override';
 
   currentUser = signal<AuthResponse | null>(this.getStoredUser());
   selectedTenantId = signal<string | null>(localStorage.getItem(this.TENANT_OVERRIDE_KEY));

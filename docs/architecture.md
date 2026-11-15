@@ -1,8 +1,8 @@
-# Arquitetura do Sistema — SaaS de Gestão de Estacionamentos com ALPR
+# Arquitetura do Sistema — VISORA (SaaS de Gestão de Estacionamentos com ALPR)
 
 ## 1. Visão Geral
 
-A plataforma foi projetada como um SaaS (Software as a Service) multi-tenant com foco em automação de estacionamentos através de visão computacional (ALPR).
+A plataforma **VISORA** foi projetada como um SaaS (Software as a Service) multi-tenant com foco em automação de estacionamentos através de visão computacional (ALPR).
 
 O sistema opera de forma modular e desacoplada em 5 camadas principais:
 1. **Módulo de Visão Computacional (ALPR Engine)**: Aquisição, detecção de veículos/placas, OCR com CRNN e rastreamento de passagens.

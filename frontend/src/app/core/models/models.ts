@@ -1,5 +1,5 @@
 /**
- * Modelos de dados e interfaces TypeScript da aplicação SaaS de Estacionamentos ALPR.
+ * Modelos de dados e interfaces TypeScript da plataforma VISORA (Gestão de Estacionamentos com ALPR).
  */
 
 export type UsuarioPerfil = 'SAAS_ADMIN' | 'ESTACIONAMENTO_ADMIN' | 'CLIENTE';

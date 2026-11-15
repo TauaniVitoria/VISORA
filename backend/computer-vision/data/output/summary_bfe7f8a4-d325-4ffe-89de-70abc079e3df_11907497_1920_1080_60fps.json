@@ -1,6 +1,6 @@
 {
   "metrics": {
-    "video_path": "/Users/tvitoriaferreira/Documents/alpr_project/backend/computer-vision/data/input/uploads/bfe7f8a4-d325-4ffe-89de-70abc079e3df_11907497_1920_1080_60fps.mp4",
+    "video_path": "visora/backend/computer-vision/data/input/uploads/bfe7f8a4-d325-4ffe-89de-70abc079e3df_11907497_1920_1080_60fps.mp4",
     "total_frames_processed": 710,
     "processing_time_seconds": 68.074,
     "average_fps": 10.43,

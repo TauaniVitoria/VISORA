@@ -4,30 +4,30 @@ services:
   # 1. PostgreSQL Database with Healthcheck
   db:
     image: postgres:16-alpine
-    container_name: parkingsaas_db
+    container_name: visora_db
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
-      POSTGRES_DB: ${POSTGRES_DB:-parkingsaas_db}
+      POSTGRES_DB: ${POSTGRES_DB:-visora_db}
     ports:
       - "${POSTGRES_PORT:-5432}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-parkingsaas_db}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-visora_db}"]
       interval: 5s
       timeout: 5s
       retries: 5
     networks:
-      - parkingsaas_network
+      - visora_network
 
   # 2. FastAPI Backend & ALPR Computer Vision Engine
   backend:
     build:
       context: .
       dockerfile: infrastructure/docker/Dockerfile.backend
-    container_name: parkingsaas_backend
+    container_name: visora_backend
     restart: unless-stopped
     depends_on:
       db:
@@ -35,7 +35,7 @@ services:
     environment:
       - ENVIRONMENT=${ENVIRONMENT:-production}
       - DEBUG=${DEBUG:-False}
-      - DATABASE_URL=postgresql+psycopg2://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@db:5432/${POSTGRES_DB:-parkingsaas_db}
+      - DATABASE_URL=postgresql+psycopg2://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@db:5432/${POSTGRES_DB:-visora_db}
       - SECRET_KEY=${SECRET_KEY:-change-this-to-a-super-secret-key-in-production-min-32-chars}
       - ACCESS_TOKEN_EXPIRE_MINUTES=${ACCESS_TOKEN_EXPIRE_MINUTES:-1440}
       - FRONTEND_URL=${FRONTEND_URL:-http://localhost:4200}
@@ -48,26 +48,26 @@ services:
       sh -c "alembic upgrade head &&
              uvicorn app.main:app --host 0.0.0.0 --port 8000"
     networks:
-      - parkingsaas_network
+      - visora_network
 
   # 3. Angular 17 SPA Frontend with Nginx reverse proxy
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    container_name: parkingsaas_frontend
+    container_name: visora_frontend
     restart: unless-stopped
     depends_on:
       - backend
     ports:
       - "4200:80"
     networks:
-      - parkingsaas_network
+      - visora_network
 
 volumes:
   postgres_data:
   alpr_data:
 
 networks:
-  parkingsaas_network:
+  visora_network:
     driver: bridge

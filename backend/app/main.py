@@ -1,6 +1,6 @@
 """
 FastAPI Main Application Entrypoint.
-Plataforma SaaS de Gestão de Estacionamentos com ALPR.
+VISORA — Plataforma SaaS de Gestão de Estacionamentos com ALPR.
 """
 
 from contextlib import asynccontextmanager

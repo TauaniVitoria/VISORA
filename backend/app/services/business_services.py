@@ -1,5 +1,5 @@
 """
-Serviços de regras de negócio da plataforma SaaS de Estacionamentos ALPR.
+Serviços de regras de negócio da plataforma VISORA (Gestão de Estacionamentos com ALPR).
 Implementa tarifação, permanência, validações multi-tenant, auditoria e bilhetagem.
 """
 
