@@ -8,12 +8,11 @@ A aplicação permite centralizar o gerenciamento de estacionamentos, clientes, 
 
 O projeto está organizado em módulos independentes, com responsabilidades bem definidas:
 
-| Diretório | Descrição |
-|---|---|
-| `computer-vision/` | Pipeline de visão computacional para detecção, reconhecimento e validação de placas veiculares. |
-| `backend/` | API REST desenvolvida com FastAPI, responsável pelas regras de negócio, persistência e gerenciamento dos dados. |
-| `frontend/` | Aplicação web desenvolvida em Angular 17, composta pela área administrativa e pelo portal do cliente. |
-| `docs/` | Documentação técnica, arquitetura do sistema, modelo de dados e instruções de implantação. |
+- computer-vision/: Pipeline de visão computacional para detecção, reconhecimento e validação de placas veiculares.
+- backend/: API REST desenvolvida com FastAPI, responsável pelas regras de negócio, persistência e gerenciamento dos dados.
+- frontend/: Aplicação web desenvolvida em Angular 17, composta pela área administrativa e pelo portal do cliente. 
+- docs/: Documentação técnica, arquitetura do sistema, modelo de dados e instruções de implantação.
+
 
 ## Requisitos
 
