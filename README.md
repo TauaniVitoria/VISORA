@@ -1,64 +1,103 @@
-# VISORA - Sistema de Gestao de Estacionamentos com ALPR
+# VISORA — Sistema Inteligente de Gestão de Estacionamentos
 
-Aplicacao web multi-tenant para gestao operacional e financeira de estacionamentos com reconhecimento automatico de placas veiculares (ALPR) nos padroes brasileiro antigo e Mercosul.
+Sistema web para gestão operacional e financeira de estacionamentos, integrado a um módulo de visão computacional para reconhecimento automático de placas veiculares.
 
-## Estrutura do Projeto
+A aplicação permite centralizar o gerenciamento de estacionamentos, clientes, veículos, movimentações e informações financeiras, utilizando reconhecimento automatizado de placas nos padrões brasileiros antigo e Mercosul.
 
-- `computer-vision/`: Pipeline ALPR (YOLOv8, CLAHE, CRNN/EasyOCR, validacao regulamentar e rastreamento temporal).
-- `backend/`: API REST em FastAPI, SQLAlchemy 2.0, Alembic e PostgreSQL.
-- `frontend/`: Interface web em Angular 17 (Area Administrativa e Portal do Cliente).
-- `docs/`: Documentacao tecnica de arquitetura, modelo de dados e implantacao.
+## Arquitetura do Projeto
+
+O projeto está organizado em módulos independentes, com responsabilidades bem definidas:
+
+| Diretório | Descrição |
+|---|---|
+| `computer-vision/` | Pipeline de visão computacional para detecção, reconhecimento e validação de placas veiculares. |
+| `backend/` | API REST desenvolvida com FastAPI, responsável pelas regras de negócio, persistência e gerenciamento dos dados. |
+| `frontend/` | Aplicação web desenvolvida em Angular 17, composta pela área administrativa e pelo portal do cliente. |
+| `docs/` | Documentação técnica, arquitetura do sistema, modelo de dados e instruções de implantação. |
 
 ## Requisitos
 
-- Python 3.11+
-- Node.js 20+
-- PostgreSQL 15+ (ou Docker / Docker Compose)
+Antes de iniciar, certifique-se de possuir os seguintes componentes instalados:
 
-## Execucao com Docker
+- Python 3.11 ou superior.
+- Node.js 20 ou superior.
+- PostgreSQL 15 ou superior, caso não utilize Docker.
+- Docker e Docker Compose, para execução conteinerizada.
 
-```bash
-docker compose up -d --build
-```
+## Instalação e Execução Local
 
-- Frontend: `http://localhost:4200`
-- Backend API / Swagger: `http://localhost:8000/docs`
+#### 1. Backend e Visão Computacional
 
-## Execucao Local
-
-### 1. Backend e Visao Computacional
+Na raiz do projeto, crie e ative um ambiente virtual Python:
 
 ```bash
 python -m venv .venv
+```
+
+Linux / macOS:
+
+```bash
 source .venv/bin/activate
+```
+
+Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+Instale as dependências do backend e do módulo de visão computacional:
+
+```bash
 pip install -r backend/requirements.txt
 pip install -e computer-vision/
+```
 
+Configure as variáveis de ambiente necessárias para a conexão com o banco de dados e demais serviços.
+
+Em seguida, execute as migrações e a carga inicial de dados:
+
+```bash
 cd backend
+
 alembic upgrade head
 python -m app.seed
+```
+
+Inicie a API:
+
+```bash
 uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
-### 2. Frontend
+#### 2. Frontend
+
+Em outro terminal, acesse o diretório do frontend:
 
 ```bash
 cd frontend
+```
+
+Instale as dependências:
+
+```bash
 npm install
+```
+
+Inicie a aplicação:
+
+```bash
 npm start
 ```
 
-## Testes Automatizados
+O frontend estará disponível em:
 
-### Backend e Visao Computacional (Pytest)
-
-```bash
-.venv/bin/pytest
+```text
+http://localhost:4200
 ```
 
-### Frontend (Karma / Jasmine)
 
-```bash
-cd frontend
-npx ng test --watch=false --browsers=ChromeHeadless
-```
+
+## Documentação
+
+A documentação técnica complementar está disponível no diretório `docs/`, incluindo informações sobre arquitetura, estrutura de dados e implantação do sistema.
