@@ -1,18 +1,19 @@
 # VISORA — Sistema Inteligente de Gestão de Estacionamentos
 
-Sistema web para gestão operacional e financeira de estacionamentos, integrado a um módulo de visão computacional para reconhecimento automático de placas veiculares.
+O VISORA é uma aplicação web para gestão operacional e financeira de estacionamentos, integrada a um módulo de visão computacional para reconhecimento automático de placas veiculares.
 
-A aplicação permite centralizar o gerenciamento de estacionamentos, clientes, veículos, movimentações e informações financeiras, utilizando reconhecimento automatizado de placas nos padrões brasileiros antigo e Mercosul.
+O projeto foi desenvolvido pelos alunos Tauani Vitoria Ferreira e Guilherme Jardim de Melo, do curso de Ciência da Computação do UNISAGRADO, como requisito avaliativo da disciplina de Processamento de Imagens e Sinais Digitais.
+
+A aplicação tem como objetivo centralizar e otimizar o gerenciamento de estacionamentos, abrangendo o controle de clientes, veículos, movimentações e informações financeiras. Para isso, integra técnicas de visão computacional capazes de detectar e reconhecer placas veiculares nos padrões brasileiros antigo e Mercosul, contribuindo para a automatização dos processos operacionais.
 
 ## Arquitetura do Projeto
 
 O projeto está organizado em módulos independentes, com responsabilidades bem definidas:
 
-- computer-vision/: Pipeline de visão computacional para detecção, reconhecimento e validação de placas veiculares.
-- backend/: API REST desenvolvida com FastAPI, responsável pelas regras de negócio, persistência e gerenciamento dos dados.
-- frontend/: Aplicação web desenvolvida em Angular 17, composta pela área administrativa e pelo portal do cliente. 
-- docs/: Documentação técnica, arquitetura do sistema, modelo de dados e instruções de implantação.
-
+- `computer-vision`: Pipeline de visão computacional para detecção, reconhecimento e validação de placas veiculares.
+- `backend`: API REST desenvolvida com FastAPI, responsável pelas regras de negócio, persistência e gerenciamento dos dados.
+- `frontend`: Aplicação web desenvolvida em Angular 17, composta pela área administrativa e pelo portal do cliente. 
+- `docs`: Relatório, arquitetura do sistema, modelo de dados e instruções de implantação.
 
 ## Requisitos
 
@@ -94,9 +95,3 @@ O frontend estará disponível em:
 ```text
 http://localhost:4200
 ```
-
-
-
-## Documentação
-
-A documentação técnica complementar está disponível no diretório `docs/`, incluindo informações sobre arquitetura, estrutura de dados e implantação do sistema.
