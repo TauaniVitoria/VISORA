@@ -6,6 +6,10 @@ O projeto foi desenvolvido pelos alunos Tauani Vitoria Ferreira e Guilherme Jard
 
 A aplicação tem como objetivo centralizar e otimizar o gerenciamento de estacionamentos, abrangendo o controle de clientes, veículos, movimentações e informações financeiras. Para isso, integra técnicas de visão computacional capazes de detectar e reconhecer placas veiculares nos padrões brasileiros antigo e Mercosul, contribuindo para a automatização dos processos operacionais.
 
+Confira a apresentação da aplicação e suas principais funcionalidades no vídeo:
+
+[**Assista à demonstração do VISORA no YouTube**](https://youtu.be/R1DO6eDYMfk)
+
 ## Arquitetura do Projeto
 
 O projeto está organizado em módulos independentes, com responsabilidades bem definidas:
